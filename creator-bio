@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maya Lin | Digital Illustrator & Creator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+      color: #18181b;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 48px 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #6366f1;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 0 auto 16px;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.25);
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 6px; }
+    .bio { color: #52525b; font-size: 0.95rem; margin-bottom: 32px; }
+    .links { display: flex; flex-direction: column; gap: 14px; }
+    .link-btn {
+      display: block;
+      background: #fff;
+      color: #18181b;
+      text-decoration: none;
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      border: 1px solid #e4e4e7;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .link-btn:hover {
+      transform: translateY(-2px);
+      border-color: #6366f1;
+    }
+    .featured {
+      background: #6366f1;
+      color: #fff;
+      border-color: #6366f1;
+    }
+    .featured:hover { background: #4f46e5; }
+    footer { margin-top: 40px; font-size: 0.8rem; color: #71717a; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="avatar">ML</div>
+    <h1>Maya Lin</h1>
+    <p class="bio">Freelance Digital Illustrator & Visual Storyteller. Commissions open for Q4.</p>
+
+    <div class="links">
+      <a href="#" class="link-btn featured">Commission Inquiry Form</a>
+      <a href="#" class="link-btn">Print Shop & Stickers</a>
+      <a href="#" class="link-btn">YouTube Speedpaints & Tutorials</a>
+      <a href="#" class="link-btn">Behance Full Portfolio</a>
+      <a href="#" class="link-btn">Subscribe to Weekly Sketchbook</a>
+    </div>
+
+    <footer>
+      <p>Based in Seattle • hello@mayalin.art</p>
+    </footer>
+  </main>
+</body>
+</html>

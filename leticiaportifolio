@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letícia | Front-End Web Developer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #263349;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 96px 0 84px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background-color: #22c55e;
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 650px;
+      margin-bottom: 36px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+      border-color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    /* Visual Mockup Headers for Showcase Cards */
+    .preview-box {
+      height: 140px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-coffee {
+      background: linear-gradient(135deg, #3e2723, #1b0f0a);
+      color: #f5ebe0;
+      font-family: Georgia, serif;
+    }
+
+    .preview-creator {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+    }
+
+    .preview-saas {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ecfdf5;
+    }
+
+    .preview-box span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      opacity: 0.8;
+      margin-bottom: 6px;
+      font-family: sans-serif;
+    }
+
+    .card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-body h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      background: var(--bg);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Services */
+    .service-card {
+      background: var(--surface);
+      padding: 28px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .service-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* About */
+    .about-box {
+      background: var(--surface);
+      padding: 36px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .about-box p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    .about-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-box strong {
+      color: var(--text);
+    }
+
+    /* Contact CTA */
+    .cta-box {
+      text-align: center;
+      background: linear-gradient(180deg, var(--surface) 0%, rgba(30, 41, 59, 0.4) 100%);
+      padding: 56px 24px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .cta-box h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 16px;
+      }
+      nav a {
+        margin: 0 10px;
+      }
+      .hero {
+        padding: 64px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="logo">Letícia.dev</a>
+      <nav>
+        <a href="#work">Capabilities</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <div class="hero">
+        <div class="badge">
+          <span class="dot"></span>
+          Available for Freelance Projects
+        </div>
+        <h1>Hi, I’m Letícia. I build fast, clean, and responsive websites.</h1>
+        <p>
+          Junior Front-End Web Developer specializing in semantic HTML5 and modern CSS3. 
+          Trained through Harvard’s CS50x, I craft custom, lightweight websites from scratch—without bloated templates.
+        </p>
+        <div class="btn-group">
+          <a href="#contact" class="btn">Hire Me on Reddit</a>
+          <a href="#work" class="btn btn-outline">See What I Build</a>
+        </div>
+      </div>
+
+      <!-- Capabilities / Architecture Showcase -->
+      <section id="work">
+        <div class="section-header">
+          <h2>What I Can Build For You</h2>
+          <p>Custom-coded layouts tailored to your brand, optimized for speed and mobile devices.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="preview-box preview-coffee">
+              <span>Local Business</span>
+              <div>Small Business & Storefronts</div>
+            </div>
+            <div class="card-body">
+              <h3>Service & Local Business Sites</h3>
+              <p>Clean, trustworthy websites for cafes, studios, and local businesses with menus, service lists, and clear contact sections.</p>
+              <div class="tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS Grid</span>
+                <span class="tag">Mobile-First</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="preview-box preview-creator">
+              <span>Personal Brand</span>
+              <div>Creator Portfolios & Bio Links</div>
+            </div>
+            <div class="card-body">
+              <h3>Portfolios & Link-in-Bio Pages</h3>
+              <p>Fast-loading personal pages for artists, writers, and freelancers to showcase work and centralize social links.</p>
+              <div class="tags">
+                <span class="tag">Flexbox</span>
+                <span class="tag">Custom UI</span>
+                <span class="tag">Fast Load</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="preview-box preview-saas">
+              <span>Digital Product</span>
+              <div>Product & App Landing Pages</div>
+            </div>
+            <div class="card-body">
+              <h3>High-Conversion Landing Pages</h3>
+              <p>Focused single-page websites designed to highlight product features, pricing tiers, and call-to-action buttons.</p>
+              <div class="tags">
+                <span class="tag">Semantic HTML</span>
+                <span class="tag">Responsive</span>
+                <span class="tag">Clean Code</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="services">
+        <div class="section-header">
+          <h2>Services</h2>
+          <p>Straightforward front-end development focused on quality and clear communication.</p>
+        </div>
+
+        <div class="grid">
+          <div class="service-card">
+            <h3>1. Websites From Scratch</h3>
+            <p>Hand-coded HTML5 and CSS3 websites built specifically for your goals—no heavy page builders slowing down your visitors.</p>
+          </div>
+          <div class="service-card">
+            <h3>2. Mobile Responsiveness</h3>
+            <p>Every layout is tested across desktop, tablet, and mobile screen sizes so your site looks sharp everywhere.</p>
+          </div>
+          <div class="service-card">
+            <h3>3. HTML/CSS Fixes & Updates</h3>
+            <p>Need to fix a broken layout, update text/styling, or clean up an existing static webpage? I can jump in and resolve it quickly.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about">
+        <div class="section-header">
+          <h2>About Me</h2>
+        </div>
+        <div class="about-box">
+          <p>
+            I am a Front-End Web Developer dedicated to writing clean, maintainable, and accessible code. 
+            My foundation in computer science comes from completing <strong>Harvard’s CS50x (Introduction to Computer Science)</strong>, 
+            which taught me how to solve problems methodically and build reliable software from the ground up.
+          </p>
+          <p>
+            By focusing deeply on <strong>HTML5, CSS3, and Git/GitHub workflows</strong>, I deliver fast-loading websites 
+            that are easy to host, easy to maintain, and tailored to what each client actually needs.
+          </p>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="cta-box">
+          <h2>Ready to start your project?</h2>
+          <p>
+            Send me a direct message on Reddit with a quick summary of what you need, and I’ll get back to you promptly.
+          </p>
+          <a href="https://www.reddit.com/user/leticia5958" target="_blank" class="btn">Message Me on Reddit (u/leticia5958)</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Letícia • Hand-coded with HTML5 & CSS3</p>
+    </footer>
+  </div>
+</body>
+</html>
